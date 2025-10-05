@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF--8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> specail code  • For You 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f10;
+      --green:#20df6f;
+      --green-dim:#17b55a;
+      --pink:#ff6fa3;
+      --soft:#ffffffcc;
+      --card:#10161b;
+      --card-2:#0e1317;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: radial-gradient(80% 100% at 20% 0%, #0f181e, #0b0f10 60%) fixed;
+      color:#e6fff1;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+      overflow:hidden;
+    }
+    .matrix{
+      position:fixed;inset:0;pointer-events:none;opacity:.15;filter:blur(.2px);
+      font-family:"Fira Code",monospace;font-size:14px;line-height:1.1;
+      color:var(--green);
+      display:grid;grid-template-columns:repeat(20,1fr);gap:6px;padding:8px;
+      mask-image: linear-gradient(#000, #000a 50%, transparent);
+      user-select:none;
+    }
+    .matrix span{animation:fall 6s linear infinite;opacity:.8}
+    .matrix span:nth-child(odd){animation-duration:7.5s}
+    .matrix span:nth-child(3n){animation-duration:9s;opacity:.6}
+    @keyframes fall{from{transform:translateY(-120vh)} to{transform:translateY(20vh)}}
+    .stage{position:relative;height:100%;width:100%;display:grid;place-items:center}
+    .panel{position:absolute;inset:0;display:grid;place-items:center;padding:24px;transition:opacity .8s ease, transform .8s ease;}
+    .panel.hidden{opacity:0;transform:scale(.98);pointer-events:none}
+    .welcome{
+      background: radial-gradient(60% 80% at 50% 40%, #0b1a12, #000) fixed;
+      display:grid;place-items:center;
+    }
+    .terminal{
+      width:min(900px,92vw);max-height:78vh;
+      background:#000;border:1px solid #0a291b;border-radius:18px;box-shadow:var(--shadow);
+      color:var(--green);padding:26px;position:relative;overflow:hidden;
+    }
+    .term-header{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+    .dot{width:12px;height:12px;border-radius:50%}
+    .dot.red{background:#ff5f57}.dot.yel{background:#ffbd2e}.dot.gre{background:#28c840}
+    .term-body{font-family:"Fira Code",monospace}
+    .type{
+      white-space:nowrap;overflow:hidden;border-right:2px solid var(--green);
+      width:0;display:inline-block;
+      animation:typing 4s steps(50,end) forwards, caret 750ms steps(1,end) infinite;
+    }
+    @keyframes typing{from{width:0} to{width:100%}}
+    @keyframes caret{50%{border-color:transparent}}
+    .start-btn{
+      margin-top:24px;display:inline-flex;align-items:center;gap:10px;
+      background:#ff77a9;
+      color:#000000;border:none;padding:14px 22px;border-radius:14px;font-weight:700;
+      cursor:pointer;box-shadow:0 10px 25px #ff77a956;transform:translateY(0);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .start-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px #ff77a961;filter:saturate(1.1)}
+    .hint{color:#ff77a9;font-size:.9rem;margin-top:8px}
+    
+    #panel-carousel {
+        background: linear-gradient(180deg, #070b0d, #0c1318);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+    }
+    .gallery {
+      --s: 150px;
+      display: grid;
+      transform-style: preserve-3d;
+      animation: r 15s linear infinite;
+      position: relative;
+    }
+    @keyframes r {
+      0% {transform: perspective(450px) rotateX(-100deg) rotate(0deg)}
+      to {transform: perspective(450px) rotateX(-100deg) rotate(-360deg)}
+    }
+    .gallery > img {
+      grid-area: 1/1;
+      width: var(--s);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+      transform: rotate(var(--_a)) translateY(120%) rotateX(90deg);
+      -webkit-box-reflect: below 0 linear-gradient(transparent, #0004);
+    }
+    .gallery > img:nth-child(1) {--_a: 0deg}
+    .gallery > img:nth-child(2) {--_a: 60deg}
+    .gallery > img:nth-child(3) {--_a: 120deg}
+    .gallery > img:nth-child(4) {--_a: 180deg}
+    .gallery > img:nth-child(5) {--_a: 240deg}
+    .gallery > img:nth-child(6) {--_a: 300deg}
+    .gallery::before {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      clip-path: polygon(50% 0,calc(50% + .866*50%) 25%,calc(50% + .866*50%) 75%,50% 100%,calc(50% - .866*50%) 75%,calc(50% - .866*50%) 25%);
+      background: var(--card-2);
+      transform: translateZ(calc(var(--s)/2)) rotate(90deg);
+      border: 2px solid #1b2a35;
+    }
+    
+    .proceed-btn {
+    margin-top: 100px;
+      background:#ff77a9;
+      color:#000000;border:none;padding:14px 22px;border-radius:14px;font-weight:700;
+      cursor:pointer;box-shadow:0 10px 25px #ff77a9;
+      /* --- FIX APPLIED HERE --- */
+      position: relative; 
+      z-index: 10;
+    }
+    .unlock-panel, .letter-panel {
+        background: radial-gradient(60% 80% at 50% 40%, #0c1116, #06080a) fixed;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+    }
+    .big-text{font-weight:700;text-align:center;color:#e9fff5;
+      font-size:clamp(28px,4.5vw,56px);text-shadow:0 6px 26px rgba(255,111,163,.22)}
+    .big-text .accent{color:var(--pink)}
+    .type-big{display:inline-block;border-right:3px solid #fff;white-space:nowrap;overflow:hidden;animation:typing2 5s steps(45,end) forwards, caret 750ms steps(1,end) infinite}
+    @keyframes typing2{from{width:0} to{width:100%}}
+    .unlock{background:linear-gradient(135deg,#ff77a9,#ff9fc2);color:#210311;border:none;padding:14px 22px;border-radius:14px;font-weight:800;cursor:pointer;box-shadow:0 14px 28px rgba(255,111,163,.35)}
+    .love-letter{
+      width:min(820px,92vw);padding:26px 28px;border-radius:18px;
+      background:linear-gradient(145deg,#0e151b,#0b0f13);
+      border:1px solid #202b33;box-shadow:var(--shadow);
+      color:#f4fff9;
+    }
+    #panel-letter .unlock {
+        margin-top: 30px;
+    }
+    .love-letter h3{font-family:"Great Vibes",cursive;font-size:clamp(28px,4vw,44px);margin:0 0 6px 0}
+    .love-letter p{margin:6px 0 0 0;opacity:.92;line-height:1.7}
+    .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;font-size:24px;animation:floatUp 5s ease-in forwards;filter:drop-shadow(0 4px 10px rgba(255,111,163,.45))}
+    @keyframes floatUp{from{transform:translateY(20vh) scale(.8);opacity:0} 20%{opacity:1} to{transform:translateY(-110vh) scale(1.6);opacity:0}}
+    .fade-in{animation:fade .9s ease forwards}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none}}
+    
+    .animated-heart {
+        font-size: 4rem;
+        color: var(--pink);
+        margin: 25px 0;
+        animation: pulse 1.5s infinite ease-in-out;
+        text-shadow: 0 0 15px rgba(255, 111, 163, 0.6);
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.15); opacity: 0.8; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    @media (max-width:520px){
+      .term-body{font-size:14px}
+    }
+    #namePrompt{opacity:0;transition:opacity 0.6s}
+  </style>
+</head>
+<body>
+  <div class="matrix" aria-hidden="true" id="matrix"></div>
+  <div id="namePrompt" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;justify-content:center;align-items:center;z-index:9999;">
+    <div style="background:#0b0f10;padding:30px 40px;border-radius:18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);">
+      <h2 style="font-family:'linear-gradient',cursive;color:#ff6fa3;font-size:2.2rem;margin-bottom:20px;animation:fade 1s ease;">HAPPAY BIRTHDAY DEAR AHMAD ALI</h2>
+      <input id="userName" type="text" placeholder="Enter your name..." style="padding:12px 18px;border-radius:12px;border:none;font-size:1rem;width:200px;outline:none"/>
+      <br><br>
+      <button id="submitName" style="padding:10px 20px;border-radius:12px;border:none;background:#ff77a9;color:#000000;font-weight:700;cursor:pointer;transition:0.2s;">let's check ❤</button>
+    </div>
+  </div>
+  <div class="stage">
+    <section class="panel welcome" id="panel-welcome">
+      <div class="terminal">
+        <div class="term-header">
+          <span class="dot red"></span><span class="dot yel"></span><span class="dot gre"></span>
+        </div>
+        <div class="term-body">
+          <div style="color:#ff77a9">$ <span class="type" id="typeIntro">Many Many wishes return of this day &lt;Her Name&gt;, 
+            May allah give you a peaceful life</span></div>
+          <button class="start-btn" id="startBtn">▶ run</button>
+          <div class="hint">press to run </div>
+        </div>
+      </div>
+    </section>
+    <section class="panel hidden" id="panel-carousel">
+        <div class="gallery" id="gallery-container">
+        </div>
+        <button class="proceed-btn" id="moreBtn">More ✨</button>
+    </section>
+    
+    <section class="panel unlock-panel hidden" id="panel-unlock">
+      <div class="big-text">
+        <span class="type-big">HAPPY BIRTHDAY SPECAIL IMAGINAITON MAN  </span><span class="accent">❤</span></span>
+      </div>
+      <div class="animated-heart">❤️</div>
+      <button class="unlock" id="unlockBtn">Click to Unlock</button>
+    </section>
+    <section class="panel letter-panel hidden" id="panel-letter">
+      <div class="love-letter fade-in" id="loveLetter">
+        <h3>HAPPY BIRTHDAY DEAR ANONYMOUS</h3>
+        <p>
+          I wrote this little "code" to say what my words can’t always capture.
+          You turn every bug into a feature, every day into a beautiful commit."Wishing you a very Happy Birthday 🎂. May this special day bring you peace, health, and success in both your personal and professional life."
+
+"Happy Birthday 🎉. 
+
+"Many happy returns of the day 🌹. May your life always shine with joy, dignity, and blessings."
+    
+        </p>
+        <p style="margin-top:10px">— Yours, always </p>
+      </div>
+      <button class="unlock" id="heartsBtn">One more  Thing...</button>
+    </section>
+  </div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <audio id="bgm" preload="auto" loop src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2f3d9a4c9e.mp3?filename=romantic-ambient-112194.mp3"></audio>
+  <script>
+    /* ============ Matrix filler ============ */
+    const matrix = document.getElementById('matrix');
+    const codeChars = "01{}[]<>=+*/$%#@&";
+    for(let i=0;i<300;i++){
+      const s = document.createElement('span');
+      s.textContent = Array.from({length:Math.floor(Math.random()*12)+4},()=>codeChars[Math.floor(Math.random()*codeChars.length)]).join("");
+      s.style.animationDelay = (Math.random()*6)+'s';
+      matrix.appendChild(s);
+    }
+    const slidesData = [   
+      // 'https://i.pinimg.com/736x/5c/36/1a/5c361a42871098fc7253562571f4a45d.jpg',
+    'web1.jpeg',
+    'web2.jpeg',
+     'web.jpeg',
+     'web3.jpeg',
+     'web4.jpeg',
+     'web5.jpeg',
+      // 'https://i.pinimg.com/1200x/bd/a7/fe/bda7fe054b2033b36b74d56665ef7a91.jpg',
+      // 'https://i.pinimg.com/1200x/f5/7a/30/f57a3077c9acfa82f8dece0492e7ba9c.jpg',
+      // 'https://i.pinimg.com/1200x/57/24/52/572452fcccddacbb6aefc4ae24d61f27.jpg',
+      // 'https://i.pinimg.com/1200x/f3/91/87/f391870dd92e0a1b90bd067bed4a3761.jpg',
+    //   // 'https://i.compinimg./736x/b4/23/ec/b423ece0785582da24b418c3ba999039.jpg'
+    ];
+    const panelWelcome = document.getElementById('panel-welcome');
+    const panelCarousel = document.getElementById('panel-carousel');
+    const panelUnlock = document.getElementById('panel-unlock');
+    const panelLetter = document.getElementById('panel-letter');
+    const startBtn = document.getElementById('startBtn');
+    const bgm = document.getElementById('bgm');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const heartsBtn = document.getElementById('heartsBtn');
+    const moreBtn = document.getElementById('moreBtn');
+    const loveLetter = document.getElementById('loveLetter');
+    const heartsWrap = document.getElementById('hearts');
+    const typeIntro = document.getElementById('typeIntro');
+    const galleryContainer = document.getElementById('gallery-container');
+    slidesData.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'A special memory';
+        galleryContainer.appendChild(img);
+    });
+    function startGallerySequence() {
+        panelCarousel.classList.remove('hidden');
+    }
+    startBtn.addEventListener('click', async ()=>{
+      panelWelcome.classList.add('hidden');
+      setTimeout(async ()=>{ 
+        panelWelcome.style.display='none';
+        try{ await bgm.play(); }catch(e){}
+        startGallerySequence();
+      },400);
+    });
+    
+    moreBtn.addEventListener('click', () => {
+        panelCarousel.classList.add('hidden');
+        setTimeout(() => {
+            panelCarousel.style.display = 'none';
+            panelUnlock.classList.remove('hidden');
+        }, 800);
+    });
+    unlockBtn.addEventListener('click', ()=>{ 
+      panelUnlock.classList.add('hidden');
+      setTimeout(() => panelUnlock.style.display = 'none', 800);
+      panelLetter.classList.remove('hidden');
+    });
+    heartsBtn.addEventListener('click', () => {
+        spawnHearts(40);
+    });
+    function spawnHearts(n=24){ for(let i=0;i<n;i++){ const h=document.createElement('div'); h.className='heart'; h.textContent=['❤','💖','💗','💞'][Math.floor(Math.random()*4)]; h.style.left=(Math.random()*100)+'vw'; h.style.bottom=(-10+Math.random()*20)+'vh'; h.style.animationDelay=(Math.random()*0.8)+'s'; h.style.fontSize=(18+Math.random()*26)+'px'; heartsWrap.appendChild(h); setTimeout(()=>h.remove(),6000); } }
+    const namePrompt = document.getElementById('namePrompt');
+    const submitBtn = document.getElementById('submitName');
+    const userInput = document.getElementById('userName');
+    setTimeout(()=>{ namePrompt.style.opacity=1; },100);
+    submitBtn.addEventListener('click', ()=>{
+      let name = userInput.value.trim() || "Love";
+      typeIntro.textContent = typeIntro.textContent.replace('<Her Name>', name);
+      namePrompt.style.opacity=0;
+      setTimeout(()=>{ namePrompt.remove(); },600);
+    });
+    userInput.addEventListener('keypress', e=>{ if(e.key==='Enter'){ submitBtn.click(); } });
+  </script>  
+</body>
+</html><section></section>
